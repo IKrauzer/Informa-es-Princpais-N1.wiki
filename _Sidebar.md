@@ -1,2 +1,2 @@
-- [Home](https://github.com/IKrauzer/Informa-es-Princpais-N1/wiki)
+- [Home - One Telecom](https://github.com/IKrauzer/Informa-es-Princpais-N1/wiki)
 - [Informações Principais N1](https://github.com/IKrauzer/Informa-es-Princpais-N1/wiki/Informa%C3%A7%C3%B5es-Principais-N1)
