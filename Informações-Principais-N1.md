@@ -98,6 +98,7 @@
 ``https://testeportas.com.br/``
 ### 4.7 Conversor de Áudio (Usado para subir áudios no IPBX)
 ``https://online-audio-converter.com/pt/``
+
 ---
 # Senhas de acesso padrão
 ---
@@ -162,98 +163,99 @@
 
 ---
 
-## Acesso IPBX via web
-Usuário: admin				Senha: i360-pswd
+# Acessos Web de IPBX
 
-****************************
+### 8.0 Acesso IPBX via web
+| Usuário | Senha |
+| ------- | ----- |
+| admin   | i360-pswd |
 
-## Acesso IPBX via Putty
-Usuário: root				Senha: i360-pswd
+### 8.1 Acesso IPBX via Putty
+| Usuário | Senha |
+| ------- | ----- |
+| admin   | i360-pswd |
 
-****************************
+### 8.2 Acesso Telefone IP Khomp
+| Usuário | Senha |
+| ------- | ----- |
+| root    | root  |
+| root    | i360-pswd |
 
-## Acesso Telefone IP Khomp
-Usuário: root				Senha: root
-Usuário: root				Senha: i360-pswd
+### 8.2 Acesso Telefone IP Intelbras
+| Usuário | Senha |
+| ------- | ----- |
+| admin   | admin |
+| admin   | i360-pswd |
 
-****************************
+---
+# Comandos Huawei (quando acessando via Putty):
+---
 
-## Acesso Telefone IP Intelbras
-Usuário: admin				Senha: admin
-Usuário: admin				Senha: i360-pswd
+### 9.0 Mostra o MACADDRESS dos dispositivos conectados por cabo na Huawei
+``display macaddress``
 
---------------------------------------------------------------------------------------------------
+### 9.1 Efetua ping dentro da ONU Huawei
+``ping <DESTINO>``
 
-Comandos Huawei (quando acessando via Putty):
+- Exemplo
+``ping uol.com.br``
 
-## Mostra o MACADDRESS dos dispositivos conectados por cabo na Huawei
-display macaddress
+- ou
+``ping 8.8.8.8``
 
-## Efetua ping dentro da ONU Huawei
-ping <DESTINO>
-## Exemplo
-ping uol.com.br
-## ou
-ping 8.8.8.8
+---
+# Comandos parks:
+---
 
---------------------------------------------------------------------------------------------------
+### 10.0 Mostrar as configurações
+``show running-config ``
 
-Comandos parks:
+### 10.1 Mostrar aparelhos conectados
+``show arp``
 
-## Mostrar as configurações
-show running-config 
+### 10.2 Mostrar se há um cabo conectado na lan 1 ou 2 (substitua o "x" pelo número da porta)
+``show interface giga-ethernet0/0/x``
 
-## Mostrar aparelhos conectados
-show arp
+### 10.3 Mostra o SERIAL do Parks
+``show inventory``
 
-## Mostrar se há um cabo conectado na lan 1 ou 2 (substitua o "x" pelo número da porta)
-show interface giga-ethernet0/0/x
+### 10.4 Mostra o tempo que a ONU está ligada
+``show uptime``
 
-## Mostra o SERIAL do Parks
-show inventory
+### 10.5 Mostra a versão do Parks
+``show version``
 
-## Mostra o tempo que a ONU está ligada
-show uptime
+### 10.6 Mostra as linhas registradas
+``show sip-ua register status``
 
-## Mostra a versão do Parks
-show version
+### 10.7 Mostra ligações em andamento
+``show sip dialogs``
 
-## Mostra as linhas registradas
-show sip-ua register status
+### 10.8 Mostra sinal dBm
+``show gpon power-level``
 
-## Mostra ligações em andamento
-show sip dialogs
-
-## Mostra sinal dBm
-show gpon power-level
-
-#####################################################
+---
 ## Linha Muda apenas de um lado na Parks, rodar comandos abaixo (Pode copiar todas as 9 linhas do script abaixo e colar direto na ONT)
+---
 
-conf t
+``conf t``
+``ip route default 10.130.3.1 voip``
+``no ip route 172.16.0.0/12 10.140.0.254``
+``interface virtual-ethernet0/0/0.69``
+``ip address dhcp``
+``no multicast``
+``no shutdown``
+``end``
+``copy r s``
 
-ip route default 10.130.3.1 voip
+---
+# Mais comandos Parks disponíveis no site
+``https://atendimentoparks.freshdesk.com/support/login``
+| E-mail | Senha |
+| ------ | ----- |
+| supote@onetelecom.net.br | 12345678 |
 
-no ip route 172.16.0.0/12 10.140.0.254
-
-interface virtual-ethernet0/0/0.69
- ip address dhcp
- no multicast
- no shutdown
-
-end
-
-copy r s
-
-#####################################################
-
-## Mais comandos Parks disponíveis no site
-https://atendimentoparks.freshdesk.com/support/login
-
-E-mail: supote@onetelecom.net.br
-Senha: 12345678
-
---------------------------------------------------------------------------------------------------
+---
 
 ## REDIRECIONAMENTO DE PORTAS PARKS
 
