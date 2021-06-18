@@ -1,4 +1,3 @@
--
 # Check list processos internet
 ---
 ### 1.0 SEM ACESSO GERAL
