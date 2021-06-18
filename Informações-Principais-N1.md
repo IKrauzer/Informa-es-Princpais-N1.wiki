@@ -386,15 +386,13 @@ Pesquisa as informações de todas as ONT's da PON (Serial / Se está online / D
 show gpon onu <SERIAL> summary
 Mostra sinal, IP e versão da ONT
 show gpon onu <SERIAL>
-Mostra profile e as VLAN's em cada porta LAN da ONT
-`` 
+```
 
-### 14.2 Comandos Cisco ASR1002 - Gerenciados de PPPOE na VLAN_52 (CGNAT, IP Fixo e Público Dinâmico)
+### 14.2 Mostra profile e as VLAN's em cada porta LAN da ONT
 
 ```
+Comandos Cisco ASR1002 - Gerenciados de PPPOE na VLAN_52 (CGNAT, IP Fixo e Público Dinâmico)
 Acessar o ASR1002 e digitar o comando abaixo
 show subscriber session username <PPPOE>
 Mostra se está online, o uptime, o IP (Se CGNAT ou IP Fixo) e a velocidade que está na credencial
 ```
-
----
