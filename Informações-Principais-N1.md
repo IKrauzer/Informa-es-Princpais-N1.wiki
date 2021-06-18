@@ -1,4 +1,4 @@
----
+-
 # Check list processos internet
 ---
 ### 1.0 SEM ACESSO GERAL
@@ -234,31 +234,29 @@
 ### 10.8 Mostra sinal dBm
 ``show gpon power-level``
 
----
-## Linha Muda apenas de um lado na Parks, rodar comandos abaixo (Pode copiar todas as 9 linhas do script abaixo e colar direto na ONT)
----
+### 10.9 Linha Muda apenas de um lado na Parks, rodar comandos abaixo (Pode copiar todas as 9 linhas do script abaixo e colar direto na ONT)
 
-``conf t``
-``ip route default 10.130.3.1 voip``
-``no ip route 172.16.0.0/12 10.140.0.254``
-``interface virtual-ethernet0/0/0.69``
-``ip address dhcp``
-``no multicast``
-``no shutdown``
-``end``
-``copy r s``
+```
+conf t
+ip route default 10.130.3.1 voip
+no ip route 172.16.0.0/12 10.140.0.254
+interface virtual-ethernet0/0/0.69
+ip address dhcp
+no multicast
+no shutdown
+end
+copy r s
+```
 
----
-# Mais comandos Parks disponíveis no site
+### 10.10 Mais comandos Parks disponíveis no site
 ``https://atendimentoparks.freshdesk.com/support/login``
 | E-mail | Senha |
 | ------ | ----- |
 | supote@onetelecom.net.br | 12345678 |
 
 ---
-
-## REDIRECIONAMENTO DE PORTAS PARKS
-
+# 11.0 REDIRECIONAMENTO DE PORTAS PARKS
+```
 config terminal
 !
 nat-rule REDIR tcp any any eq 10619 change-destination-to 192.168.1.74 port 8080
@@ -270,31 +268,27 @@ ip nat REDIR in
 end
 !
 copy running-config startup-config
+```
 
---------------------------------------------------------------------------------------------------
+---
 
-## Parks, shopping outlet NH - problema de telefone. 
+### 11.1 Parks, shopping outlet NH - problema de telefone. 
 
-## efetuar reload
-
-## user: brgroup
-## senha: @tca123
-
-## Digitar comando abaixo e na pergunta digita N
+### 11.2 Efetuar reload
+```
+user: brgroup
+senha: @tca123
+Digitar comando abaixo e na pergunta digita N
 reload
+```
+### 11.3 Parks ivoti
+| Usuário | Senha |
+| ------- | ----- |
+| brgroup |       |
 
---------------------------------------------------------------------------------------------------
+### 11.4 CONFIGURAR DMZ EM Parks
 
-## Parks ivoti
-
-## user: brgroup
-## password:
-
-
---------------------------------------------------------------------------------------------------
-
-## CONFIGURAR DMZ EM Parks
-
+```
 conf t
 !
 nat-rule DMZ ip any any change-destination-to 10.1.1.56
@@ -305,106 +299,102 @@ ip nat DMZ in
 end
 !
 copy r s 
+```
 
---------------------------------------------------------------------------------------------------
+---
+# 12.0 Perguntas que devem ser respondidas para LENTIDÃO:
 
-## Perguntas que devem ser respondidas para LENTIDÃO:
+1. Horário?
+1. Quais dispositivos apresentam lentidão?
+1. É somente em um site ou em todos?
+1. Quantos computadores e/ou dispositivos estão conectados no momento?
+1. É só em um computador ou em todos?
+1. Cliente tem roteador WiFi?
+1. Se Sim:
+1. Verificar se lentidão é só na rede WiFi
+1. Efetuar testes via cabo direto na ONU, após verificar Taxa de Download e Upload;
+1. Se Não:
+1. Efetuar testes via cabo direto na ONU, após verificar Taxa de Download e Upload;
+1. Qual a banda contratada?
+1. Nível de sinal na ONU IP da ONU?
+1. Quanto tempo estava autenticado?
 
-# Horário?
-# Quais dispositivos apresentam lentidão?
-# É somente em um site ou em todos?
-# Quantos computadores e/ou dispositivos estão conectados no momento?
-# É só em um computador ou em todos?
+---
+# 12.1 Perguntas que devem ser respondidas para SEM ACESSO:
 
-	# Cliente tem roteador WiFi?
-	#    Se Sim:
-		# Verificar se lentidão é só na rede WiFi
-		# Efetuar testes via cabo direto na ONU, após verificar Taxa de Download e Upload;
-	#    Se Não:
-		# Efetuar testes via cabo direto na ONU, após verificar Taxa de Download e Upload; Qual a
-		# banda contratada? Nível de sinal na ONU IP da ONU? Quanto tempo estava autenticado?
+1. Desde qual horário?
+1. Se é Parks: LED GPON aceso, apagado ou piscando?
+1. Se é Huawei: LED LOSS aceso, piscando ou vermelho?
+1. ONU está acessível?
+1. Se sim:
+1. Qual o nível de sinal?
+1. Se há algum outro equipamento desligado (router do cliente, hub ou switch)?
+1. Se ONU autentica e desautentica com frequência?
+1. Se não:
+1. Verificar se o conector da ONU não está quebrado e/ou desconectado
+1. Se há algum cabo rompido na estrutura interna/externa do cliente
+1. IP da ONU
 
+---
+# 13.0 Comandos OLT Huawei - Verificar se online / Verificar IP / Verificar sinal ###
+---
 
-## Perguntas que devem ser respondidas para SEM ACESSO:
+### 13.1 Verificar equipamento
 
-# Desde qual horário?
-# Se é Parks: LED GPON aceso, apagado ou piscando?
-# Se é Huawei: LED LOSS aceso, piscando ou vermelho?
-
-	# ONU está acessível?
-	#    Se sim, qual o nível de sinal?
-		# Se há algum outro equipamento desligado (router do cliente, hub ou switch)?
-		# Se ONU autentica e desautentica com frequência?
-		
-	#    Se não:
-		# Verificar se o conector da ONU não está quebrado e/ou desconectado
-		# Se há algum cabo rompido na estrutura interna/externa do cliente
-		# IP da ONU
-
---------------------------------------------------------------------------------------------------
-
-### Comandos OLT Huawei - Verificar se online / Verificar IP / Verificar sinal ###
-
-%%%%%%%%
-## Verificar equipamento
-## Acessar OLT, digitar o comando:
+```
+Acessar OLT, digitar o comando
 enable
-
-## Após digitar um dos comandos abaixo:
-
-display ont info by-sn <SERIAL> 
-## Pesquisa a ONT do cliente pelo Serial
-
+Após digitar um dos comandos abaixo
+display ont info by-sn <SERIAL>
+Pesquisa a ONT do cliente pelo Serial
 display ont info by-desc <DESCRIPTION>
-## Pesquisa a ONT pela descrição, (Nome_Sobrenome_Contrato / exemplo: William_Mendes_50146946)
+Pesquisa a ONT pela descrição, (Nome_Sobrenome_Contrato / exemplo: William_Mendes_50146946)
+Se esses comandos não mostrar o serial significa duas coisas: ONT é Bridge (Validar modelo) ou ela está resetada.
+```
 
-## Se esses comandos não mostrar o serial significa duas coisas: ONT é Bridge (Validar modelo) ou ela está resetada.
-%%%%%%%%
+### 13.2 Verificar sinal
 
-%%%%%%%%
-## Verificar sinal
-## Acessar OLT, digitar o comando:
+```
+Acessar OLT, digitar o comando
 enable
-
-## Digitar o comando abaixo:
+Digitar o comando abaixo
 config
-
-## Acessar interface onde está o equipamento do cliente com o comando abaixo:
+Acessar interface onde está o equipamento do cliente com o comando abaixo
 interface gpon X/x
-## Exemplo: interface gpon 0/1
-
-## Após digitar um dos comandos abaixo:
-
+Exemplo: interface gpon 0/1
+Após digitar um dos comandos abaixo
 display ont optical-info <PON> <ID>
-## Pesquisa o sinal pelo ID específico do cliente
+```
 
+### 13.3 Pesquisa o sinal pelo ID específico do cliente
+
+```
 display ont optical-info <PON> all
-## Pesquisa o sinal de todas as ONT's dessa PON
-
+Pesquisa o sinal de todas as ONT's dessa PON
 display ont info <PON> <ID>
-## Mesma informação do comando "display ont info by-sn <SERIAL>"
-
+Mesma informação do comando "display ont info by-sn <SERIAL>
 display ont info <PON> all
-## Pesquisa as informações de todas as ONT's da PON (Serial / Se está online / Descrição delas)
-%%%%%%%%
+Pesquisa as informações de todas as ONT's da PON (Serial / Se está online / Descrição delas)
+```
 
---------------------------------------------------------------------------------------------------
+---
+# 14.0 Comandos OLT Parks - Verificar IP - Sinal - Profile
 
-### Comandos OLT Parks - Verificar IP - Sinal - Profile ###
+### 14.1 Acessar OLT e digitar um dos comandos abaixo:
 
-## Acessar OLT e digitar um dos comandos abaixo:
-
+```
 show gpon onu <SERIAL> summary
-## Mostra sinal, IP e versão da ONT
-
+Mostra sinal, IP e versão da ONT
 show gpon onu <SERIAL>
-## Mostra profile e as VLAN's em cada porta LAN da ONT.
+Mostra profile e as VLAN's em cada porta LAN da ONT
+`` 
 
---------------------------------------------------------------------------------------------------
+### 14.2 Comandos Cisco ASR1002 - Gerenciados de PPPOE na VLAN_52 (CGNAT, IP Fixo e Público Dinâmico)
 
-### Comandos Cisco ASR1002 - Gerenciados de PPPOE na VLAN_52 (CGNAT, IP Fixo e Público Dinâmico)
-
-## Acessar o ASR1002 e digitar o comando abaixo:
-
+```
+Acessar o ASR1002 e digitar o comando abaixo
 show subscriber session username <PPPOE>
-## Mostra se está online, o uptime, o IP (Se CGNAT ou IP Fixo) e a velocidade que está na credencial
+Mostra se está online, o uptime, o IP (Se CGNAT ou IP Fixo) e a velocidade que está na credencial
+```
+
+---
